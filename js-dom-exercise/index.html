@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Parking Lot Management</title>
+    <link rel="stylesheet" href="styles.css">
+    <script src="script.js" defer></script>
+</head>
+
+<body>
+    <main class="container">
+        <header class="header">
+            <h1>Parking Lot Management</h1>
+            <p>Select a parking space to park or release a vehicle.</p>
+        </header>
+
+        <section class="statistics">
+            <div class="stat-card">
+                <span>Total spaces</span>
+                <h2 id="total-spaces">12</h2>
+            </div>
+
+            <div class="stat-card available-stat">
+                <span>Available</span>
+                <h2 id="available-spaces">0</h2>
+            </div>
+
+            <div class="stat-card occupied-stat">
+                <span>Occupied</span>
+                <h2 id="occupied-spaces">0</h2>
+            </div>
+        </section>
+
+        <section class="parking-section">
+            <h2>Parking lot</h2>
+
+            <div class="parking-lot" id="parking-lot">
+                <!-- Generate parking spaces using JavaScript -->
+            </div>
+
+            <div class="legend">
+                <div class="legend-item">
+                    <span class="legend-color available"></span>
+                    Available
+                </div>
+
+                <div class="legend-item">
+                    <span class="legend-color occupied"></span>
+                    Occupied
+                </div>
+
+                <div class="legend-item">
+                    <span class="legend-color selected"></span>
+                    Selected
+                </div>
+            </div>
+        </section>
+
+        <section class="control-panel">
+            <h2>Manage parking space</h2>
+
+            <div class="selected-info">
+                Selected space:
+                <strong id="selected-space">None</strong>
+            </div>
+
+            <div class="form-group">
+                <label for="registration">
+                    Vehicle registration number
+                </label>
+
+                <input type="text" id="registration" placeholder="e.g. CB 1234 AB" autocomplete="off">
+            </div>
+
+            <div class="actions">
+                <button type="button" id="park-btn" class="btn btn-primary">
+                    Park vehicle
+                </button>
+
+                <button type="button" id="release-btn" class="btn btn-danger">
+                    Release space
+                </button>
+            </div>
+
+            <p id="status-message" class="status-message" role="status"></p>
+        </section>
+
+        <footer>
+            Parking Lot Management System &bull; JavaScript DOM
+        </footer>
+    </main>
+</body>
+
+</html>
