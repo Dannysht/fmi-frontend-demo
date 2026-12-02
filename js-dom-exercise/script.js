@@ -18,6 +18,9 @@ const parkingSpaces = [
 
 let selectedSpace = null;
 const parkingLot = document.getElementById("parking-lot");
+const reserveSpaceButton = document.getElementById("park-btn");
+const vehicleRegistrationInput = document.getElementById("registration");
+reserveSpaceButton.addEventListener('click', parkVehicle);
 
 function generateParkingSpaces() {
     parkingSpaces.forEach((space, index) => {
@@ -41,15 +44,44 @@ function generateParkingSpaces() {
         }
         button.append(spaceNumber, spaceStatus);
         parkingLot.appendChild(button);
+        button.addEventListener('click', selectSpace);
     })
 }
 
-function selectSpace(id) {
-    // TODO
+function selectSpace() {
+    document.querySelectorAll(".parking-space")
+        .forEach((space) => space.classList.remove('selected'));
+    this.classList.add("selected");
+    selectedSpace = this.querySelector(".space-number").textContent;
+    document.getElementById("selected-space").textContent = selectedSpace;
 }
 
 function parkVehicle() {
-    // TODO
+    const selectedSpace = document.querySelector(".selected");
+    const status = selectedSpace.querySelector(".registration-number") ?? false;
+    const currentVehicle = vehicleRegistrationInput.value.toUpperCase().trim();
+    const regex = /[A-Z]{1,2}\s?[0-9]{4}\s?[A-Z]{2}/
+
+    // if (!selectedSpace) {
+    //     alert("Няма избрано паркомясто!");
+    //     return;
+    // }
+    if (status) {
+        alert("Мястото е заето!");
+        return;
+    }
+    if (!regex.test(currentVehicle)) {
+        alert("Невалиден номер");
+        return;
+    }
+    if (parkingSpaces.find((el) => el.registration === currentVehicle)) {
+        alert("МПС-то вече е паркирано!");
+        return;
+    }
+    selectedSpace.classList.remove('available');
+    selectedSpace.classList.add('occupied');
+    selectedSpace.children[1].className = "registration-number";
+    selectedSpace.children[1].textContent = currentVehicle;
 }
 
 function releaseSpace() {
